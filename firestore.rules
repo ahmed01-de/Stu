@@ -1,0 +1,35 @@
+rules_version = '2';
+// قواعد حماية بيانات تطبيق إجازات مركز الحاسبة الإلكترونية
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function me() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data; }
+    function isManager() { return signedIn() && me().role == 'manager'; }
+
+    match /users/{uid} {
+      // الموظف يرى ملفه فقط، والمدير يرى الجميع
+      allow read: if signedIn() && (request.auth.uid == uid || isManager());
+      // عند التسجيل: موظف عادي برصيد صفر فقط
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.role == 'employee'
+        && request.resource.data.balanceDays == 0;
+      // الموظف يعدّل بياناته دون الصلاحية أو الرصيد، والمدير يعدّل كل شيء
+      allow update: if isManager() || (request.auth.uid == uid
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['role', 'balanceDays']));
+      allow delete: if false;
+    }
+
+    match /requests/{id} {
+      allow read: if signedIn() && (resource.data.userId == request.auth.uid || isManager());
+      allow create: if signedIn()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.status == 'pending';
+      // المدير يقرر، والموظف يلغي طلبه المعلّق فقط
+      allow update: if isManager() || (resource.data.userId == request.auth.uid
+        && resource.data.status == 'pending'
+        && request.resource.data.status == 'cancelled'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']));
+      allow delete: if false;
+    }
+  }
+}

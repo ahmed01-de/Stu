@@ -1,0 +1,42 @@
+{
+  "expo": {
+    "name": "إجازات مركز الحاسبة",
+    "slug": "stu-ecc-leaves",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "iq.edu.stu.ecc.leaves"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#0b5d63",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "iq.edu.stu.ecc.leaves"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "scheme": "ecc-leaves",
+    "plugins": [
+      [
+        "expo-localization",
+        {
+          "supportsRTL": true,
+          "forcesRTL": true
+        }
+      ],
+      "@react-native-community/datetimepicker"
+    ],
+    "extra": {
+      "supportsRTL": true,
+      "forcesRTL": true
+    }
+  }
+}

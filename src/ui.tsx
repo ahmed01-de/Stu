@@ -121,6 +121,24 @@ export function DateField({
       });
     } else setOpen((o) => !o);
   };
+  if (Platform.OS === 'web') {
+    // على الويب: حقل التاريخ الأصلي في المتصفح
+    return (
+      <View style={{ marginBottom: 14, flex: 1 }}>
+        <T style={s.label}>{label}</T>
+        {React.createElement('input', {
+          type: 'date',
+          value,
+          min: minimumDate,
+          onChange: (e: any) => e.target.value && onChange(e.target.value),
+          style: {
+            minHeight: 48, border: `1px solid ${C.line}`, borderRadius: 12, padding: '0 12px',
+            fontSize: 16, color: C.ink, background: '#fff', fontFamily: 'inherit', boxSizing: 'border-box', width: '100%',
+          },
+        })}
+      </View>
+    );
+  }
   return (
     <View style={{ marginBottom: 14, flex: 1 }}>
       <T style={s.label}>{label}</T>

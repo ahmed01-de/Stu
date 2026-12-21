@@ -2,6 +2,7 @@ import { StatusBar } from 'expo-status-bar';
 import React, { useEffect, useState } from 'react';
 import { ActivityIndicator, I18nManager, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { DialogHost } from './src/dialog';
 import { LoginScreen } from './src/screens/LoginScreen';
 import { NewRequestScreen } from './src/screens/NewRequestScreen';
 import { EmployeesScreen, GuideScreen, ManagerRequestsScreen, MyRequestsScreen } from './src/screens/RequestScreens';
@@ -20,6 +21,7 @@ export default function App() {
     <SafeAreaProvider>
       <StatusBar style="light" />
       <Root />
+      <DialogHost />
     </SafeAreaProvider>
   );
 }

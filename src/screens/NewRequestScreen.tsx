@@ -1,7 +1,8 @@
 import React, { useMemo, useState } from 'react';
-import { Alert, Pressable, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import { addDays, daysBetween, fmtNum, prettyDate, today } from '../dates';
 import { CATEGORIES, eligibility, HOURS_PER_DAY, LEAVE_TYPES, leaveById, PAY_LABEL, PROCEDURE_NOTE } from '../leaveTypes';
+import { showAlert } from '../dialog';
 import { balanceCost, store } from '../store';
 import type { LeaveRequest, Profile } from '../types';
 import { Button, C, Card, DateField, Field, InfoRow, ROW, s, Segmented, T } from '../ui';
@@ -46,10 +47,10 @@ export function NewRequestScreen({ me, myRequests, onDone }: { me: Profile; myRe
       setTypeId(null);
       setReason('');
       setDocs('');
-      Alert.alert('تم إرسال الطلب', 'سيظهر طلبك في "طلباتي" بانتظار موافقة الإدارة.');
+      showAlert('تم إرسال الطلب', 'سيظهر طلبك في "طلباتي" بانتظار موافقة الإدارة.');
       onDone();
     } catch (e: any) {
-      Alert.alert('تعذر الإرسال', e.message);
+      showAlert('تعذر الإرسال', e.message);
     } finally {
       setBusy(false);
     }

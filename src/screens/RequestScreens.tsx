@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { Alert, Pressable, Text, TextInput, View } from 'react-native';
+import { Pressable, Text, TextInput, View } from 'react-native';
 import { fmtNum, prettyDate, toISO } from '../dates';
 import { CATEGORIES, LEAVE_TYPES, leaveById, PAY_LABEL, PROCEDURE_NOTE } from '../leaveTypes';
+import { showAlert } from '../dialog';
 import { balanceCost, store } from '../store';
 import type { LeaveRequest, Profile } from '../types';
 import { Button, C, Card, Empty, Field, InfoRow, ROW, s, Segmented, StatusBadge, T, TA } from '../ui';
@@ -55,9 +56,9 @@ export function MyRequestsScreen({ requests }: { requests: LeaveRequest[] }) {
               kind="ghost"
               style={{ marginTop: 10 }}
               onPress={() =>
-                Alert.alert('إلغاء الطلب', 'هل تريد إلغاء طلب الإجازة هذا؟', [
+                showAlert('إلغاء الطلب', 'هل تريد إلغاء طلب الإجازة هذا؟', [
                   { text: 'تراجع', style: 'cancel' },
-                  { text: 'إلغاء الطلب', style: 'destructive', onPress: () => store.cancel(r.id).catch((e) => Alert.alert('خطأ', e.message)) },
+                  { text: 'إلغاء الطلب', style: 'destructive', onPress: () => store.cancel(r.id).catch((e) => showAlert('خطأ', e.message)) },
                 ])
               }
             />
@@ -95,7 +96,7 @@ function Decide({ r, me, user }: { r: LeaveRequest; me: Profile; user?: Profile 
     try {
       await store.decide(r.id, approve, note.trim(), me.id);
     } catch (e: any) {
-      Alert.alert('تعذر الحفظ', e.message);
+      showAlert('تعذر الحفظ', e.message);
     } finally {
       setBusy('');
     }
@@ -139,19 +140,19 @@ function EmployeeCard({ u, isMe, taken }: { u: Profile; isMe: boolean; taken: nu
   const [val, setVal] = useState(String(u.balanceDays));
   const saveBal = async () => {
     const n = Number(val.replace(',', '.'));
-    if (!Number.isFinite(n) || n < 0) return Alert.alert('قيمة غير صحيحة', 'أدخل عدد أيام صحيحًا');
+    if (!Number.isFinite(n) || n < 0) return showAlert('قيمة غير صحيحة', 'أدخل عدد أيام صحيحًا');
     try {
       await store.setBalance(u.id, Math.round(n * 100) / 100);
       setEdit(false);
     } catch (e: any) {
-      Alert.alert('خطأ', e.message);
+      showAlert('خطأ', e.message);
     }
   };
   const toggleRole = () => {
     const next = u.role === 'manager' ? 'employee' : 'manager';
-    Alert.alert('تغيير الصلاحية', next === 'manager' ? `منح ${u.name} صلاحية مدير (مراجعة الطلبات وتعديل الأرصدة)؟` : `سحب صلاحية المدير من ${u.name}؟`, [
+    showAlert('تغيير الصلاحية', next === 'manager' ? `منح ${u.name} صلاحية مدير (مراجعة الطلبات وتعديل الأرصدة)؟` : `سحب صلاحية المدير من ${u.name}؟`, [
       { text: 'تراجع', style: 'cancel' },
-      { text: 'تأكيد', onPress: () => store.setRole(u.id, next).catch((e) => Alert.alert('خطأ', e.message)) },
+      { text: 'تأكيد', onPress: () => store.setRole(u.id, next).catch((e) => showAlert('خطأ', e.message)) },
     ]);
   };
   return (
